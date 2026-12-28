@@ -8,9 +8,6 @@
  */
 
 // deno-lint-ignore-file ban-ts-comment
-/* eslint-disable arrow-parens */
-/* eslint-disable camelcase */
-/* eslint-disable-next-line spaced-comment */
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
@@ -82,7 +79,7 @@ function sep1(rule, separator) {
   return seq(rule, repeat(seq(separator, rule)));
 }
 
-module.exports = grammar({
+export default grammar({
   name: 'squirrel',
 
   externals: $ => [
@@ -629,4 +626,4 @@ module.exports = grammar({
   },
 });
 
-module.exports.PREC = PREC;
+export {PREC};
