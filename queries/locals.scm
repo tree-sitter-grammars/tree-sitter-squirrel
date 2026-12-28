@@ -1,18 +1,15 @@
 ; Scopes
-
 [
   (script)
   (class_declaration)
   (enum_declaration)
   (function_declaration)
   (attribute_declaration)
-
   (array)
   (block)
   (table)
   (anonymous_function)
   (parenthesized_expression)
-
   (if_statement)
   (else_statement)
   (while_statement)
@@ -24,44 +21,55 @@
   (catch_statement)
 ] @scope
 
-
 ; References
-
 [
   (identifier)
   (global_variable)
 ] @reference
 
 ; Definitions
-
 (const_declaration
-  . (identifier) @definition.constant)
+  .
+  (identifier) @definition.constant)
 
 (enum_declaration
-  . (identifier) @definition.enum)
+  .
+  (identifier) @definition.enum)
 
 (member_declaration
-  (identifier) @definition.field 
-  . "=")
+  (identifier) @definition.field
+  .
+  "=")
 
 (table_slot
-  . (identifier) @definition.field
-  . ["=" ":"])
+  .
+  (identifier) @definition.field
+  .
+  [
+    "="
+    ":"
+  ])
 
 ((function_declaration
-  . (identifier) @definition.function)
+  .
+  (identifier) @definition.function)
   (#not-has-ancestor? @definition.function member_declaration))
 
 (member_declaration
   (function_declaration
-    . (identifier) @definition.method))
+    .
+    (identifier) @definition.method))
 
 (class_declaration
-  . (identifier) @definition.type)
+  .
+  (identifier) @definition.type)
 
 (var_statement
-  "var" . (identifier) @definition.variable)
+  "var"
+  .
+  (identifier) @definition.variable)
 
 (local_declaration
-  (identifier) @definition.variable 
-  . "=")
+  (identifier) @definition.variable
+  .
+  "=")

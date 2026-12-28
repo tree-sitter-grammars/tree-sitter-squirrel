@@ -2,13 +2,11 @@
   (class_declaration)
   (function_declaration)
   (enum_declaration)
-
   (array)
   (block)
   (table)
   (anonymous_function)
   (parenthesized_expression)
-
   (while_statement)
   (switch_statement)
   (for_statement)
@@ -17,10 +15,9 @@
   (catch_statement)
 ] @indent
 
-(
-  (if_statement)
-  (ERROR "else") @indent
-)
+((if_statement)
+  (ERROR
+    "else") @indent)
 
 (if_statement
   condition: (_) @indent)
@@ -37,11 +34,20 @@
   (_) @indent
   (catch_statement) @indent)
 
-[ "{" "}" ] @branch
+[
+  "{"
+  "}"
+] @branch
 
-[ "(" ")" ] @branch
+[
+  "("
+  ")"
+] @branch
 
-[ "[" "]" ] @branch
+[
+  "["
+  "]"
+] @branch
 
 [
   "}"
@@ -52,7 +58,6 @@
 [
   (ERROR)
   (comment)
-
   (string)
   (verbatim_string)
 ] @auto
